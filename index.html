@@ -63,7 +63,7 @@
     <div id="lang-pl" class="lang-section active">
 
     <h1>Polityka Prywatności - Wizzify</h1>
-    <p class="date">Data wejścia w życie: 12 kwietnia 2026 | Ostatnia aktualizacja: 3 grudnia 2026</p>
+    <p class="date">Data wejścia w życie: 12 kwietnia 2026 | Ostatnia aktualizacja: 13 grudnia 2026</p>
 
     <h2>1. Informacje ogólne</h2>
     <p>Wizzify ("Aplikacja") to aplikacja edukacyjna umożliwiająca naukę za pomocą fiszek, quizów i gier. Niniejsza Polityka Prywatności opisuje, jakie dane zbieramy, jak je wykorzystujemy i chronimy.</p>
@@ -88,9 +88,10 @@
         <li><strong>Dane o połączeniu:</strong> informacja o statusie połączenia internetowego (online/offline) w celu zapewnienia trybu offline.</li>
     </ul>
 
-    <h3>3.3. Dane multimedialne</h3>
+    <h3>3.3. Zdjęcia i mikrofon</h3>
     <ul>
-        <li><strong>Zdjęcia z kamery i galerii:</strong> aplikacja może używać kamery lub galerii zdjęć do skanowania materiałów edukacyjnych (np. podręczników, notatek). Zdjęcia są przetwarzane w celu rozpoznania tekstu (OCR) na urządzeniu użytkownika, a następnie rozpoznany tekst może być przesyłany do usług AI w celu generowania fiszek (patrz sekcja 5). Oryginalne zdjęcia nie są przechowywane na naszych serwerach.</li>
+        <li><strong>Zdjęcia z kamery i galerii:</strong> aplikacja może używać kamery lub galerii zdjęć do skanowania materiałów edukacyjnych (np. podręczników, notatek). W aplikacji mobilnej tekst ze zdjęcia rozpoznaje telefon, a do generowania fiszek trafia tylko ten tekst (patrz sekcja 5). W wersji przeglądarkowej zdjęcie trafia na nasz serwer i do dostawcy AI, który odczytuje z niego tekst. Zdjęć nie przechowujemy.</li>
+        <li><strong>Mikrofon:</strong> quiz głosowy, ćwiczenie wymowy i Nauczyciel AI używają mikrofonu, gdy użytkownik naciśnie przycisk mówienia. Mowę na tekst zamienia telefon: na urządzeniu, a gdy nie ma pobranego modelu mowy, przez systemową usługę rozpoznawania mowy (Google na Androidzie, Apple na iOS), na zasadach tych firm. Wizzify nie nagrywa, nie przechowuje i nie wysyła nagrań.</li>
     </ul>
 
     <h2>4. Cel przetwarzania danych</h2>
@@ -106,24 +107,42 @@
 
     <h2>5. Przetwarzanie danych przez sztuczną inteligencję (AI)</h2>
     <div class="highlight">
-        <p>Aplikacja wykorzystuje modele sztucznej inteligencji do automatycznego generowania fiszek na podstawie tekstu dostarczonego przez użytkownika (np. zeskanowanego ze zdjęcia lub wklejonego ręcznie).</p>
+        <p>Wizzify korzysta z modeli sztucznej inteligencji w dwóch funkcjach: <strong>generowaniu fiszek i quizów</strong> z tekstu lub zdjęcia notatek oraz <strong>Nauczycielu AI</strong>, który prowadzi z uczniem rozmowę głosową o materiale z zestawu. Odpowiedzi tworzy program komputerowy, a nie człowiek.</p>
     </div>
 
     <h3>5.1. Wykorzystywane usługi AI</h3>
+    <p>Dostawcy AI przetwarzają dane w naszym imieniu, na podstawie umów powierzenia przetwarzania danych, i nie używają ich do trenowania swoich modeli.</p>
     <ul>
-        <li><strong>Google Gemini API</strong> (dostawca podstawowy) - modele językowe Google do analizy tekstu i generowania treści edukacyjnych. Dane przetwarzane zgodnie z <a href="https://ai.google.dev/terms" target="_blank">Warunkami korzystania z Google AI</a>.</li>
-        <li><strong>SiliconFlow API</strong> (dostawca zapasowy) - wykorzystywany wyłącznie w przypadku niedostępności usługi podstawowej. Obsługuje modele open-source (Gemma, Qwen). Dane przetwarzane zgodnie z <a href="https://siliconflow.com/terms" target="_blank">Warunkami korzystania SiliconFlow</a>.</li>
+        <li><strong>Anthropic (modele Claude)</strong> - podstawowy dostawca obu funkcji. Dane mogą być przetwarzane w USA. Anthropic usuwa zapytania i odpowiedzi w ciągu 30 dni. Dłużej, do 2 lat, przechowuje tylko treści, które jego systemy bezpieczeństwa oznaczą jako naruszające zasady korzystania z usługi. <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank">Zasady przechowywania danych Anthropic</a>.</li>
+        <li><strong>Scaleway (otwarte modele Gemma i Qwen)</strong> - dostawca zapasowy generowania fiszek, używany tylko wtedy, gdy Claude jest niedostępny. Serwery w Paryżu (Francja). Scaleway nie przechowuje zapytań ani odpowiedzi. Wyjątkowo, gdy zapytanie wywoła błąd usługi albo wygląda na nadużycie, może je zachować do 2 tygodni, żeby zbadać problem. Twórcy modeli nie mają dostępu do danych. <a href="https://www.scaleway.com/en/privacy-policy/" target="_blank">Polityka prywatności Scaleway</a>.</li>
+        <li><strong>OpenAI</strong> - dostawca zapasowy Nauczyciela AI, używany tylko wtedy, gdy Claude jest niedostępny. Dane mogą być przetwarzane w USA. OpenAI przechowuje zapytania i odpowiedzi do 30 dni w celu wykrywania nadużyć. <a href="https://openai.com/enterprise-privacy/" target="_blank">Zasady prywatności OpenAI dla firm</a>.</li>
     </ul>
+    <p>Przekazanie danych do USA odbywa się na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską (art. 46 RODO).</p>
 
     <h3>5.2. Jakie dane są przesyłane do AI</h3>
+    <p><strong>Generowanie fiszek i quizów</strong> (tylko konta dorosłych z Premium, dzieci nie mają dostępu do tej funkcji):</p>
     <ul>
-        <li>Wyłącznie tekst rozpoznany ze zdjęć (OCR) lub tekst wklejony przez użytkownika</li>
-        <li>Tekst jest przesyłany przez szyfrowane połączenie (HTTPS/TLS) do usługi Firebase Cloud Functions, która komunikuje się z dostawcami AI</li>
-        <li>Nie przesyłamy danych osobowych użytkownika (imię, e-mail, itp.) do dostawców AI</li>
-        <li>Przesłany tekst nie jest przez nas przechowywany po przetworzeniu - służy wyłącznie do jednorazowego wygenerowania fiszek</li>
+        <li>tekst wklejony przez użytkownika albo rozpoznany ze zdjęcia na telefonie, a w wersji przeglądarkowej samo zdjęcie (zmniejszone i zapisane jako JPG),</li>
+        <li>rodzaj materiału, przedmiot i nazwy stron fiszki.</li>
+    </ul>
+    <p><strong>Nauczyciel AI:</strong></p>
+    <ul>
+        <li>treść fiszek z wybranego zestawu, jego tytuł i przedmiot,</li>
+        <li>wypowiedzi ucznia zamienione na tekst przez telefon oraz najwyżej 20 ostatnich wypowiedzi z bieżącej lekcji,</li>
+        <li>informacja, czy uczeń korzysta z konta dziecka (żeby nauczyciel mówił prościej).</li>
+    </ul>
+    <p>Do dostawców AI nie wysyłamy imienia, adresu e-mail ani identyfikatora konta. Model dostaje polecenie, żeby nie przepisywał danych osobowych z materiału, a Nauczyciel AI nie pyta o nie. Jeśli jednak tekst albo zdjęcie zawiera dane osobowe (np. podpisany zeszyt), trafią one do dostawcy razem z materiałem, dlatego prosimy nie wysyłać materiałów z danymi osobowymi.</p>
+    <p>Dane są przesyłane szyfrowanym połączeniem (HTTPS/TLS) do Firebase Cloud Functions, które łączą się z dostawcami AI. Nie zapisujemy wysłanego materiału ani rozmów z Nauczycielem AI. Na serwerze zapisujemy tylko dzienną liczbę użyć funkcji AI, potrzebną do limitów.</p>
+
+    <h3>5.3. Dzieci i AI</h3>
+    <ul>
+        <li>Fiszki z AI może tworzyć tylko rodzic lub inny dorosły użytkownik.</li>
+        <li>Dziecko może rozmawiać z Nauczycielem AI dopiero wtedy, gdy rodzic włączy tę funkcję w ustawieniach dziecka, po zapoznaniu się z informacją o przetwarzaniu danych. Włączenie funkcji jest zgodą rodzica. Rodzic może ją wycofać w każdej chwili, wyłączając funkcję.</li>
+        <li>Nauczyciel AI mówi wprost, że jest programem AI. Rozmawia tylko o materiale z zestawu i o nauce, nie pyta o dane osobowe, a gdy uczeń powie, że dzieje mu się krzywda, zachęca do rozmowy z zaufaną osobą dorosłą i podaje telefon zaufania dla dzieci i młodzieży 116 111.</li>
+        <li>Obie funkcje mają dzienne limity użycia.</li>
     </ul>
 
-    <h3>5.3. Ważne informacje</h3>
+    <h3>5.4. Ważne informacje</h3>
     <ul>
         <li>Treści generowane przez AI mają charakter wyłącznie edukacyjny i mogą zawierać błędy</li>
         <li>Użytkownik powinien weryfikować poprawność wygenerowanych treści</li>
@@ -149,8 +168,7 @@
     <p>Nie sprzedajemy, nie wynajmujemy ani nie udostępniamy danych osobowych użytkowników podmiotom trzecim w celach marketingowych. Dane mogą być udostępniane wyłącznie:</p>
     <ul>
         <li><strong>Google Firebase</strong> - przechowywanie danych, autoryzacja, analityka</li>
-        <li><strong>Google Gemini API</strong> - przetwarzanie tekstu w celu generowania fiszek (tylko tekst edukacyjny, bez danych osobowych)</li>
-        <li><strong>SiliconFlow API</strong> - zapasowe przetwarzanie tekstu (tylko tekst edukacyjny, bez danych osobowych)</li>
+        <li><strong>Anthropic, Scaleway i OpenAI</strong> - dostawcy AI, którzy przetwarzają dane w naszym imieniu przy generowaniu fiszek i w Nauczycielu AI (szczegóły w sekcji 5)</li>
         <li><strong>Google Play Billing</strong> - obsługa zakupów w aplikacji (dane transakcji przetwarzane przez Google)</li>
         <li><strong>Organy ścigania</strong> - wyłącznie na podstawie obowiązującego prawa i prawomocnych orzeczeń</li>
     </ul>
@@ -188,6 +206,7 @@
 
     <h2>9. Dane dzieci</h2>
     <p>Aplikacja może być używana przez dzieci pod nadzorem rodzica lub opiekuna prawnego. Konta dla dzieci są tworzone i zarządzane wyłącznie przez rodzica/opiekuna. Nie zbieramy świadomie danych od dzieci poniżej 16 roku życia (zgodnie z RODO) bez zgody rodzica lub opiekuna prawnego.</p>
+    <p>Z Nauczyciela AI dziecko korzysta tylko wtedy, gdy rodzic włączy go w ustawieniach dziecka (sekcja 5.3).</p>
     <p>Jeśli dowiemy się, że zebraliśmy dane dziecka poniżej 16 roku życia bez odpowiedniej zgody, niezwłocznie je usuniemy. W przypadku podejrzenia takiej sytuacji prosimy o kontakt: <strong>codecraftmobileapp@gmail.com</strong></p>
 
     <h2>10. Zakupy w aplikacji</h2>
@@ -254,7 +273,7 @@
     <div id="lang-en" class="lang-section">
 
     <h1>Privacy Policy - Wizzify</h1>
-    <p class="date">Effective date: April 12, 2026 | Last updated: December 3, 2026</p>
+    <p class="date">Effective date: April 12, 2026 | Last updated: December 13, 2026</p>
 
     <h2>1. General Information</h2>
     <p>Wizzify (the "App") is an educational application that enables learning through flashcards, quizzes, and games. This Privacy Policy describes what data we collect, how we use it, and how we protect it.</p>
@@ -279,9 +298,10 @@
         <li><strong>Connection data:</strong> internet connection status (online/offline) to support offline mode.</li>
     </ul>
 
-    <h3>3.3. Media Data</h3>
+    <h3>3.3. Photos and Microphone</h3>
     <ul>
-        <li><strong>Camera and gallery photos:</strong> the App may use the camera or photo gallery to scan educational materials (e.g., textbooks, notes). Photos are processed for text recognition (OCR) on the user's device, and the recognized text may then be sent to AI services for flashcard generation (see Section 5). Original photos are not stored on our servers.</li>
+        <li><strong>Camera and gallery photos:</strong> the App may use the camera or photo gallery to scan educational materials (e.g., textbooks, notes). In the mobile app, the phone recognizes the text in the photo and only that text is sent for flashcard generation (see Section 5). In the web version, the photo is sent to our server and to an AI provider, which reads the text from it. We do not store photos.</li>
+        <li><strong>Microphone:</strong> the voice quiz, pronunciation practice and the AI Tutor use the microphone when the user presses the speak button. The phone turns speech into text: on the device, or, when no speech model is downloaded, through the system speech recognition service (Google on Android, Apple on iOS) under those companies' terms. Wizzify does not record, store or send recordings.</li>
     </ul>
 
     <h2>4. Purpose of Data Processing</h2>
@@ -297,24 +317,42 @@
 
     <h2>5. AI Data Processing</h2>
     <div class="highlight">
-        <p>The App uses artificial intelligence models to automatically generate flashcards based on text provided by the user (e.g., scanned from a photo or pasted manually).</p>
+        <p>Wizzify uses artificial intelligence models in two features: <strong>generating flashcards and quizzes</strong> from text or a photo of notes, and the <strong>AI Tutor</strong>, which holds a spoken conversation with the learner about the material in a set. Replies are produced by a computer program, not a person.</p>
     </div>
 
     <h3>5.1. AI Services Used</h3>
+    <p>AI providers process data on our behalf under data processing agreements and do not use it to train their models.</p>
     <ul>
-        <li><strong>Google Gemini API</strong> (primary provider) - Google's language models for text analysis and educational content generation. Data processed in accordance with <a href="https://ai.google.dev/terms" target="_blank">Google AI Terms of Service</a>.</li>
-        <li><strong>SiliconFlow API</strong> (fallback provider) - used only when the primary service is unavailable. Supports open-source models (Gemma, Qwen). Data processed in accordance with <a href="https://siliconflow.com/terms" target="_blank">SiliconFlow Terms of Service</a>.</li>
+        <li><strong>Anthropic (Claude models)</strong> - primary provider for both features. Data may be processed in the United States. Anthropic deletes requests and responses within 30 days. It keeps content longer, up to 2 years, only when its safety systems flag it as violating its usage policy. <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank">Anthropic data retention</a>.</li>
+        <li><strong>Scaleway (open Gemma and Qwen models)</strong> - fallback provider for flashcard generation, used only when Claude is unavailable. Servers in Paris (France). Scaleway does not store requests or responses. Exceptionally, when a request causes a service error or looks like abuse, it may keep it for up to 2 weeks to investigate. Model creators have no access to the data. <a href="https://www.scaleway.com/en/privacy-policy/" target="_blank">Scaleway Privacy Policy</a>.</li>
+        <li><strong>OpenAI</strong> - fallback provider for the AI Tutor, used only when Claude is unavailable. Data may be processed in the United States. OpenAI keeps requests and responses for up to 30 days to detect abuse. <a href="https://openai.com/enterprise-privacy/" target="_blank">OpenAI enterprise privacy</a>.</li>
     </ul>
+    <p>Transfers of data to the United States are based on the Standard Contractual Clauses approved by the European Commission (Article 46 GDPR).</p>
 
     <h3>5.2. What Data Is Sent to AI</h3>
+    <p><strong>Flashcard and quiz generation</strong> (adult Premium accounts only; children cannot use this feature):</p>
     <ul>
-        <li>Only text recognized from photos (OCR) or text pasted by the user</li>
-        <li>Text is transmitted via encrypted connection (HTTPS/TLS) to Firebase Cloud Functions, which communicates with AI providers</li>
-        <li>We do not send any personal user data (name, email, etc.) to AI providers</li>
-        <li>Submitted text is not stored by us after processing - it is used solely for one-time flashcard generation</li>
+        <li>text pasted by the user or recognized from a photo on the phone, and in the web version the photo itself (downscaled and saved as JPG),</li>
+        <li>the material type, subject and the names of the flashcard sides.</li>
+    </ul>
+    <p><strong>AI Tutor:</strong></p>
+    <ul>
+        <li>the flashcards of the chosen set, its title and subject,</li>
+        <li>the learner's spoken answers turned into text by the phone, and up to the last 20 messages of the current lesson,</li>
+        <li>whether the learner uses a child account (so the tutor speaks more simply).</li>
+    </ul>
+    <p>We do not send names, email addresses or account identifiers to AI providers. The model is instructed not to copy personal data from the material, and the AI Tutor does not ask for it. If the text or photo does contain personal data (e.g., a signed notebook), it reaches the provider together with the material, so please do not send materials containing personal data.</p>
+    <p>Data is sent over an encrypted connection (HTTPS/TLS) to Firebase Cloud Functions, which communicate with the AI providers. We do not store the material sent or AI Tutor conversations. On the server we keep only the daily number of AI uses, needed for usage limits.</p>
+
+    <h3>5.3. Children and AI</h3>
+    <ul>
+        <li>Only a parent or another adult user can create flashcards with AI.</li>
+        <li>A child can talk to the AI Tutor only after the parent turns it on in the child's settings, having read the information about data processing. Turning it on is the parent's consent. The parent can withdraw it at any time by turning the feature off.</li>
+        <li>The AI Tutor says plainly that it is an AI program. It talks only about the material in the set and about learning, does not ask for personal data, and when a learner says they are being hurt, it encourages them to talk to a trusted adult and gives the Polish children's helpline number 116 111.</li>
+        <li>Both features have daily usage limits.</li>
     </ul>
 
-    <h3>5.3. Important Information</h3>
+    <h3>5.4. Important Information</h3>
     <ul>
         <li>AI-generated content is for educational purposes only and may contain errors</li>
         <li>Users should verify the accuracy of generated content</li>
@@ -340,8 +378,7 @@
     <p>We do not sell, rent, or share users' personal data with third parties for marketing purposes. Data may be shared only with:</p>
     <ul>
         <li><strong>Google Firebase</strong> - data storage, authentication, analytics</li>
-        <li><strong>Google Gemini API</strong> - text processing for flashcard generation (educational text only, no personal data)</li>
-        <li><strong>SiliconFlow API</strong> - fallback text processing (educational text only, no personal data)</li>
+        <li><strong>Anthropic, Scaleway and OpenAI</strong> - AI providers that process data on our behalf for flashcard generation and the AI Tutor (details in Section 5)</li>
         <li><strong>Google Play Billing</strong> - in-app purchase processing (transaction data handled by Google)</li>
         <li><strong>Law enforcement</strong> - only as required by applicable law and valid court orders</li>
     </ul>
@@ -379,6 +416,7 @@
 
     <h2>9. Children's Data</h2>
     <p>The App may be used by children under the supervision of a parent or legal guardian. Children's accounts are created and managed exclusively by the parent/guardian. We do not knowingly collect data from children under 16 years of age (per GDPR) without parental or guardian consent.</p>
+    <p>A child can use the AI Tutor only when the parent turns it on in the child's settings (Section 5.3).</p>
     <p>If we learn that we have collected data from a child under 16 without proper consent, we will promptly delete it. If you suspect such a situation, please contact: <strong>codecraftmobileapp@gmail.com</strong></p>
 
     <h2>10. In-App Purchases</h2>
